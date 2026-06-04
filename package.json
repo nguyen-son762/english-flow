@@ -1,0 +1,24 @@
+{
+  "name": "english-flow",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:web": "npm --workspace @english-flow/web run dev",
+    "dev:api": "npm --workspace @english-flow/api run dev",
+    "build": "npm run build --workspaces",
+    "typecheck": "npm run typecheck --workspaces",
+    "lint": "npm run lint --workspaces",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:seed": "prisma db seed"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.60.0",
+    "prisma": "^6.19.0",
+    "typescript": "^5.9.3"
+  }
+}
