@@ -24,12 +24,43 @@ Story này chỉ hoàn tất khi các rủi ro high-risk liên quan được ch�
 
 ## Lệnh
 
-Thêm lệnh sau khi script tồn tại.
-
 ```text
-TBD
+npm --workspace @english-flow/api run typecheck
+npm --workspace @english-flow/web run typecheck
+npm --workspace @english-flow/api run build
+npm --workspace @english-flow/web run build
+curl -i -s http://localhost:3001/api/admin/topics
+curl -i -s http://localhost:3000/admin/topics
+npx prisma migrate status
+curl -i -s http://localhost:3001/api/topics
+Playwright smoke: login temp admin, create topic, update topic, hide topic, confirm hidden topic excluded from /api/topics
+API smoke: create duplicate admin topic slug and expect 409
 ```
 
 ## Bằng Chứng Chấp Nhận
 
-Chưa có. Cập nhật sau khi verification chạy.
+- API typecheck: pass.
+- Web typecheck: pass.
+- API build: pass.
+- Web build: pass.
+- `GET /api/admin/topics` không token trả `401 Missing bearer token`.
+- `GET /admin/topics` không session redirect `307 /login?next=%2Fadmin%2Ftopics`.
+- `0001_foundation` đã được áp vào Supabase DB bằng `prisma db execute`, sau đó `prisma migrate resolve --applied 0001_foundation`.
+- `npx prisma migrate status`: database schema up to date.
+- `GET /api/topics`: trả `200 []` sau migration.
+- `admin@gmail.com` có `raw_app_meta_data.role=admin` và `status=active` trong `auth.users`.
+- Playwright admin UI smoke: pass.
+  - Tạo user tạm bằng Supabase Auth signup.
+  - Gán `app_metadata.role=admin` và confirm email qua DB cho user tạm.
+  - Đăng nhập qua `/login?next=/admin/topics`.
+  - Tạo topic qua UI.
+  - Sửa description và sort order qua UI.
+  - Ẩn topic qua UI hide action.
+  - Xác nhận topic đã ẩn không xuất hiện trong `GET /api/topics`.
+  - Cleanup user/topic tạm sau smoke.
+- API duplicate slug smoke: pass, topic thứ hai cùng slug trả `409 Topic slug already exists.`.
+
+## Theo Dõi Sau
+
+- Khi triển khai màn learner topic list ở `US-010`, xác nhận learner chỉ thấy topic active bằng UI E2E.
+- `SUPABASE_SECRET_KEY` hiện vẫn là anon JWT, chưa phải secret/service key; smoke dùng signup anon key cộng DB promote user tạm.

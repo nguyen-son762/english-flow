@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BookOpen, LayoutDashboard, LogOut, ShieldCheck } from "lucide-react";
+import { BookMarked, BookOpen, Layers3, LayoutDashboard, LibraryBig, LogOut, ShieldCheck } from "lucide-react";
 import { FormSubmitButton } from "@/components/form-submit-button";
 import { Button } from "@/components/ui/button";
 import { signOutAction } from "@/lib/auth-actions";
@@ -7,8 +7,11 @@ import { routes } from "@/lib/routes";
 
 const navItems = [
   { href: routes.dashboard, label: "Dashboard", icon: LayoutDashboard },
-  { href: "/vocabulary", label: "Vocabulary", icon: BookOpen },
-  { href: routes.adminDashboard, label: "Admin", icon: ShieldCheck }
+  { href: routes.vocabulary, label: "Vocabulary", icon: BookOpen },
+  { href: routes.notebook, label: "Notebook", icon: BookMarked },
+  { href: routes.adminDashboard, label: "Admin", icon: ShieldCheck },
+  { href: routes.adminTopics, label: "Topics", icon: Layers3 },
+  { href: routes.adminVocabularies, label: "Words", icon: LibraryBig }
 ];
 
 export function AppShell({ children }: Readonly<{ children: React.ReactNode }>) {

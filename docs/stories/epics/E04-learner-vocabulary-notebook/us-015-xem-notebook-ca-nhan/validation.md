@@ -32,4 +32,7 @@ TBD
 
 ## Bằng Chứng Chấp Nhận
 
-Chưa có. Cập nhật sau khi verification chạy.
+- Frontend UI/wrapper đã có, nhưng story high-risk chưa đủ bằng chứng hoàn tất.
+- `npm --workspace @english-flow/web run typecheck` fail do `packages/shared/src/index.ts` export thiếu `./types/dashboard` và `./types/progress`.
+- `npm --workspace @english-flow/web run build` fail cùng nguyên nhân.
+- Cần backend `GET /api/notebook`, integration ownership scoping và browser smoke learner xem notebook thật.

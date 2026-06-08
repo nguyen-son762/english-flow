@@ -2,7 +2,7 @@
 
 ## Status
 
-planned
+implemented
 
 ## Lane
 
@@ -14,7 +14,7 @@ Wave 2
 
 ## Hành Vi Hiện Tại
 
-Chưa triển khai. Spec hiện chỉ tồn tại trong `english_learning_app_SPEC.md` và các tài liệu product/story đã suy ra.
+Đã triển khai API và UI admin để tạo, sửa và ẩn vocabulary theo topic. Public API chỉ trả vocabulary đang active thuộc topic active.
 
 ## Hành Vi Mục Tiêu
 

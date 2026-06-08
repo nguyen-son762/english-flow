@@ -39,6 +39,12 @@ Cổng cứng:
 5. Chạy unit, integration và E2E/smoke tương ứng.
 6. Cập nhật proof status bằng `scripts/bin/harness-cli story update`.
 
+## Tiến Độ Hiện Tại
+
+- Đã triển khai API save/state và UI save/state cho danh sách + chi tiết vocabulary.
+- Đã chạy typecheck/build cho shared/API/web.
+- Còn thiếu smoke authenticated với learner token thật cho duplicate save và trạng thái Saved trong browser.
+
 ## Điều Kiện Dừng
 
 Tạm dừng để con người xác nhận nếu:

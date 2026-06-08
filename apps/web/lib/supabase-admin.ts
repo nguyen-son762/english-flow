@@ -2,7 +2,7 @@ import { createClient } from "@supabase/supabase-js";
 
 export function createSupabaseAdminClient() {
   const url = process.env.SUPABASE_URL ?? process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const secretKey = "sb_publishable_-2ikW0PpEdIj2R1MN7axlw_5R9bfp3i";
+  const secretKey = process.env.SUPABASE_SECRET_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY;
   const isPlaceholder = secretKey?.includes("replace-with");
 
   if (!url || !secretKey || isPlaceholder) {

@@ -2,7 +2,7 @@
 
 ## Status
 
-in_progress
+implemented
 
 ## Lane
 
@@ -14,7 +14,7 @@ Wave 0
 
 ## Hành Vi Hiện Tại
 
-Chưa triển khai. Spec hiện chỉ tồn tại trong `english_learning_app_SPEC.md` và các tài liệu product/story đã suy ra.
+Schema nền tảng đã được tạo và migration `0001_foundation` đã được áp vào Supabase DB đang cấu hình.
 
 ## Hành Vi Mục Tiêu
 
@@ -50,4 +50,7 @@ Database có schema nền tảng cho user, content, learner progress, notebook, 
 
 - Schema, migration SQL và seed nền tảng đã được tạo.
 - Prisma generate và validate đã pass.
-- Migration apply/reset đang chờ môi trường Supabase local hoặc PostgreSQL dev.
+- Migration `0001_foundation` đã được chạy bằng `prisma db execute` vì public schema có sẵn bảng ngoài phạm vi `role`, khiến `prisma migrate deploy` bị chặn bởi P3005.
+- `prisma migrate resolve --applied 0001_foundation` đã đánh dấu baseline migration là applied.
+- `npx prisma migrate status` báo database schema up to date.
+- `GET /api/topics` trả `200 []`, xác nhận bảng `topics` tồn tại và API đọc được DB.

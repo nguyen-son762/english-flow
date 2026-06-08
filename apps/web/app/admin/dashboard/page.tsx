@@ -1,8 +1,12 @@
+import Link from "next/link";
+import { ArrowRight, Layers3, LibraryBig } from "lucide-react";
 import { AppShell } from "@/components/layout/app-shell";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { requireRole } from "@/lib/auth";
+import { routes } from "@/lib/routes";
 
 export const dynamic = "force-dynamic";
 
@@ -12,6 +16,20 @@ export default async function AdminDashboardPage() {
     { label: "Admin", value: profile.name },
     { label: "Vai trò", value: profile.role },
     { label: "Email", value: user.email ?? profile.email }
+  ];
+  const shortcuts = [
+    {
+      description: "Tạo từ mới, chọn topic, sửa nghĩa, ví dụ, media và difficulty.",
+      href: routes.adminVocabularies,
+      icon: LibraryBig,
+      label: "Quản lý vocabulary"
+    },
+    {
+      description: "Tạo topic, chỉnh slug, mô tả, ảnh đại diện và trạng thái hiển thị.",
+      href: routes.adminTopics,
+      icon: Layers3,
+      label: "Quản lý topic"
+    }
   ];
 
   return (
@@ -41,6 +59,35 @@ export default async function AdminDashboardPage() {
               </CardHeader>
             </Card>
           ))}
+        </div>
+        <div className="grid gap-4 md:grid-cols-2">
+          {shortcuts.map((item) => {
+            const Icon = item.icon;
+
+            return (
+              <Card className="shadow-none" key={item.href}>
+                <CardHeader>
+                  <div className="flex items-start gap-3">
+                    <div className="grid size-11 shrink-0 place-items-center rounded-md bg-primary text-primary-foreground">
+                      <Icon aria-hidden="true" className="size-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <CardTitle className="break-words text-xl">{item.label}</CardTitle>
+                      <CardDescription className="mt-2 break-words">{item.description}</CardDescription>
+                    </div>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <Button asChild className="w-full sm:w-fit">
+                    <Link href={item.href}>
+                      Mở trang
+                      <ArrowRight aria-hidden="true" data-icon="inline-end" />
+                    </Link>
+                  </Button>
+                </CardContent>
+              </Card>
+            );
+          })}
         </div>
         <div className="grid gap-4 lg:grid-cols-[1fr_320px]">
           <Card>

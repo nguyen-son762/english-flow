@@ -24,12 +24,23 @@ Story này chỉ hoàn tất khi các rủi ro high-risk liên quan được ch�
 
 ## Lệnh
 
-Thêm lệnh sau khi script tồn tại.
-
 ```text
-TBD
+npm --workspace @english-flow/api run typecheck
+npm --workspace @english-flow/web run typecheck
+npm --workspace @english-flow/api run build
+npm --workspace @english-flow/web run build
+GET http://localhost:3001/api/vocabularies
+GET http://localhost:3001/api/admin/vocabularies without bearer token
+Playwright smoke: temp admin login -> /admin/vocabularies -> create vocabulary -> update fields/difficulty -> hide vocabulary -> verify hidden vocabulary excluded from public API
+API smoke: create duplicate vocabulary in same topic and assert 409
 ```
 
 ## Bằng Chứng Chấp Nhận
 
-Chưa có. Cập nhật sau khi verification chạy.
+- API/web typecheck pass.
+- API/web production build pass.
+- Public `GET /api/vocabularies` trả `200`.
+- Admin `GET /api/admin/vocabularies` không token trả `401 Missing bearer token`.
+- Playwright smoke pass với temp admin: create action `303`, update action `303`, hide action `303`, vocabulary được update `meaningEn` và `difficulty=advanced`, sau khi hide thì `isActive=false`.
+- Public `GET /api/vocabularies?topicId=...` không trả vocabulary đã hide.
+- Duplicate `(topic_id, word)` qua admin API trả `409`.

@@ -2,7 +2,7 @@
 
 ## Status
 
-planned
+implemented
 
 ## Lane
 
@@ -55,4 +55,11 @@ Learner xem danh sách topic active để chọn chủ đề học.
 
 ## Bằng Chứng
 
-Chưa có. Thêm lệnh, báo cáo, ảnh chụp màn hình, hoặc liên kết sau khi xác thực.
+- API/web typecheck pass:
+  - `npm --workspace @english-flow/api run typecheck`
+  - `npm --workspace @english-flow/web run typecheck`
+- API/web build pass:
+  - `npm --workspace @english-flow/api run build`
+  - `npm --workspace @english-flow/web run build`
+- API smoke pass: temp active topic xuất hiện trong `GET /api/topics`, temp inactive topic không xuất hiện, `activeVocabularyCount=2` chỉ tính vocabulary active, `imageUrl` được trả về.
+- Browser smoke pass: temp learner đăng nhập và mở `/vocabulary`; page hiển thị heading, active topic card và badge `2 từ`; inactive topic không hiển thị.

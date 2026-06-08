@@ -24,7 +24,10 @@ function mapSignUpError(message: string) {
     return "rate_limited";
   }
 
-  if (normalized.includes("already registered") || normalized.includes("already exists")) {
+  if (
+    normalized.includes("already registered") ||
+    normalized.includes("already exists")
+  ) {
     return "email_exists";
   }
 
@@ -46,7 +49,11 @@ function mapSignUpError(message: string) {
 function mapPasswordUpdateError(message: string) {
   const normalized = message.toLowerCase();
 
-  if (normalized.includes("session") || normalized.includes("token") || normalized.includes("expired")) {
+  if (
+    normalized.includes("session") ||
+    normalized.includes("token") ||
+    normalized.includes("expired")
+  ) {
     return "session_missing";
   }
 
@@ -74,7 +81,7 @@ export async function signInAction(formData: FormData) {
   }
 
   const {
-    data: { user }
+    data: { user },
   } = await supabase.auth.getUser();
 
   if (!user) {
@@ -121,10 +128,9 @@ export async function signUpAction(formData: FormData) {
     options: {
       data: {
         name,
-        role: "learner"
       },
-      emailRedirectTo: `${getAppUrl()}/auth/callback?next=${routes.dashboard}`
-    }
+      emailRedirectTo: `${getAppUrl()}/auth/callback?next=${routes.dashboard}`,
+    },
   });
 
   if (error || !data.user) {
@@ -132,12 +138,12 @@ export async function signUpAction(formData: FormData) {
       console.error("[auth] signUp failed", {
         code: error.code,
         message: error.message,
-        status: error.status
+        status: error.status,
       });
     }
 
     redirectWithParams(routes.register, {
-      error: error ? mapSignUpError(error.message) : "signup_failed"
+      error: error ? mapSignUpError(error.message) : "signup_failed",
     });
   }
 
@@ -159,24 +165,29 @@ export async function requestPasswordResetAction(formData: FormData) {
 
   const supabase = await createSupabaseServerClient();
   const { error } = await supabase.auth.resetPasswordForEmail(email, {
-    redirectTo: `${getAppUrl()}/auth/callback?next=${routes.resetPassword}`
+    redirectTo: `${getAppUrl()}/auth/callback?next=${routes.resetPassword}`,
   });
 
   if (error) {
     console.error("[auth] resetPasswordForEmail failed", {
       code: error.code,
       message: error.message,
-      status: error.status
+      status: error.status,
     });
 
     const normalized = error.message.toLowerCase();
 
-    if (normalized.includes("rate limit") || normalized.includes("rate_limit")) {
+    if (
+      normalized.includes("rate limit") ||
+      normalized.includes("rate_limit")
+    ) {
       redirectWithParams(routes.forgotPassword, { error: "rate_limited" });
     }
 
     if (normalized.includes("redirect") || normalized.includes("url")) {
-      redirectWithParams(routes.forgotPassword, { error: "redirect_not_allowed" });
+      redirectWithParams(routes.forgotPassword, {
+        error: "redirect_not_allowed",
+      });
     }
   }
 
@@ -199,7 +210,9 @@ export async function updatePasswordAction(formData: FormData) {
   const { error } = await supabase.auth.updateUser({ password });
 
   if (error) {
-    redirectWithParams(routes.resetPassword, { error: mapPasswordUpdateError(error.message) });
+    redirectWithParams(routes.resetPassword, {
+      error: mapPasswordUpdateError(error.message),
+    });
   }
 
   await supabase.auth.signOut();

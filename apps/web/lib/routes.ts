@@ -5,5 +5,11 @@ export const routes = {
   forgotPassword: "/forgot-password",
   resetPassword: "/reset-password",
   dashboard: "/dashboard",
-  adminDashboard: "/admin/dashboard"
+  notebook: "/notebook",
+  vocabulary: "/vocabulary",
+  vocabularyDetail: (slug: string, vocabularyId: string) => `/vocabulary/${slug}/${vocabularyId}`,
+  vocabularyTopic: (slug: string) => `/vocabulary/${slug}`,
+  adminDashboard: "/admin/dashboard",
+  adminTopics: "/admin/topics",
+  adminVocabularies: "/admin/vocabularies"
 } as const;

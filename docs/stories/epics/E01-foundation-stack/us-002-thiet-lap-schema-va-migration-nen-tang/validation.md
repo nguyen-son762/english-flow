@@ -24,10 +24,13 @@ Story này chỉ hoàn tất khi các rủi ro high-risk liên quan được ch�
 
 ## Lệnh
 
-Thêm lệnh sau khi script tồn tại.
-
 ```text
-TBD
+npm run prisma:generate
+npx prisma validate
+npx prisma db execute --file prisma/migrations/0001_foundation/migration.sql --schema prisma/schema.prisma
+npx prisma migrate resolve --applied 0001_foundation
+npx prisma migrate status
+curl -i -s http://localhost:3001/api/topics
 ```
 
 ## Bằng Chứng Chấp Nhận
@@ -36,5 +39,11 @@ TBD
 - `DATABASE_URL=... DIRECT_URL=... npx prisma validate`: pass.
 - `npm run typecheck`: pass.
 - `npm run build`: pass.
-- Chưa chạy migration apply/reset vì chưa có Supabase local DB/Postgres dev
-  trong môi trường hiện tại.
+- `prisma db execute --file prisma/migrations/0001_foundation/migration.sql --schema prisma/schema.prisma`: pass.
+- `prisma migrate resolve --applied 0001_foundation`: pass.
+- `npx prisma migrate status`: database schema up to date.
+- `GET /api/topics`: `200 []`.
+
+## Ghi Chú
+
+`prisma migrate deploy` không chạy được trực tiếp vì Supabase public schema đã có bảng ngoài phạm vi `role`, nên Prisma trả P3005 cho database không rỗng. Migration SQL đã được áp thủ công và được resolve làm baseline.

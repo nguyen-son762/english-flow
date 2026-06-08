@@ -2,7 +2,7 @@
 
 ## Status
 
-planned
+in_progress
 
 ## Lane
 
@@ -53,6 +53,20 @@ Learner cập nhật trạng thái học từ giữa new, learning, remembered v
 
 - Story packet được tạo từ backlog EnglishFlow.
 
+## Ghi Chú Triển Khai
+
+- Backend thêm `PATCH /api/user-vocabularies/:vocabularyId/status`.
+- Endpoint dùng Supabase Auth guard và scope theo `(user_id, vocabulary_id)`, nên user chỉ cập nhật trạng thái vocabulary của chính mình.
+- Body chỉ nhận `new`, `learning`, `remembered`, `review`.
+- Khi chuyển sang `remembered`, API set `learned_at` nếu record chưa có giá trị.
+- Nếu user chưa có record `user_vocabularies`, API trả `404 User vocabulary not found`.
+
 ## Bằng Chứng
 
-Chưa có. Thêm lệnh, báo cáo, ảnh chụp màn hình, hoặc liên kết sau khi xác thực.
+- Frontend worker: UI status control đã được nối vào vocabulary list/detail cho saved vocabulary.
+- Frontend worker: `updateVocabularyStatusAction` và wrapper `PATCH /api/user-vocabularies/:vocabularyId/status` đã được thêm, có loading state ở submit button và error message khi endpoint chưa sẵn sàng.
+- Frontend worker validation: `npm --workspace @english-flow/web run typecheck` và `npm --workspace @english-flow/web run build` đang bị chặn bởi `packages/shared/src/index.ts` export thiếu `./types/dashboard` và `./types/progress` ngoài phạm vi frontend worker.
+- `npm --workspace @english-flow/shared run typecheck` pass.
+- `npm --workspace @english-flow/api run typecheck` pass ở thời điểm trước khi module `apps/api/src/modules/readings/**` ngoài phạm vi xuất hiện trong worktree.
+- `npm --workspace @english-flow/api run build` pass ở thời điểm trước khi module `apps/api/src/modules/readings/**` ngoài phạm vi xuất hiện trong worktree.
+- Smoke unauthenticated và authenticated đang pending vì API dev/start hiện bị chặn bởi lỗi compile từ `apps/api/src/modules/readings/readings.service.ts` tham chiếu Prisma models reading chưa có trong generated client hiện tại.

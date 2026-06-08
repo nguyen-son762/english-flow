@@ -2,7 +2,7 @@
 
 ## Status
 
-planned
+in_progress
 
 ## Lane
 
@@ -55,4 +55,7 @@ Learner xem danh sách flashcard due hôm nay từ các từ đã lưu hoặc đ
 
 ## Bằng Chứng
 
-Chưa có. Thêm lệnh, báo cáo, ảnh chụp màn hình, hoặc liên kết sau khi xác thực.
+- Backend slice: thêm `GET /api/flashcards/due` có Supabase bearer guard.
+- API chỉ trả flashcard owner-only theo `user_id`, vocabulary active và topic active.
+- Endpoint tự tạo schedule đầu tiên cho `user_vocabularies` active chưa có `flashcard_schedules`, với `next_review_at = now`.
+- Pending: authenticated learner smoke để chứng minh danh sách due thực tế và E2E mở phiên ôn.

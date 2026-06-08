@@ -2,7 +2,7 @@
 
 ## Status
 
-planned
+in_progress
 
 ## Lane
 
@@ -40,8 +40,20 @@ Learner lưu vocabulary vào notebook không trùng và tạo trạng thái họ
 
 ## Ghi Chú Triển Khai
 
-Story này là high-risk. Trước khi triển khai, đọc đủ bốn file chi tiết trong cùng thư mục và cập nhật proof status bằng `scripts/bin/harness-cli story update` sau khi có bằng chứng.
+- Backend thêm endpoint learner-authenticated `GET /api/user-vocabularies`, `GET /api/user-vocabularies/:vocabularyId` và `POST /api/user-vocabularies/:vocabularyId/save`.
+- Save dùng Supabase Auth user id, đảm bảo `user_profiles` tối thiểu chỉ để thỏa FK dữ liệu, không dùng `user_profiles` làm nguồn auth/role.
+- Save tạo hoặc khôi phục `notebook_items` nguồn `vocabulary`, upsert `user_vocabularies` với `status=learning` và không tạo trùng do unique `(user_id, vocabulary_id)`.
+- Frontend danh sách và chi tiết vocabulary hiển thị trạng thái Saved/learning, có server action lưu vào notebook và loading state trên button.
+- Story vẫn ở `in_progress` cho đến khi có smoke/E2E với learner token thật xác nhận duplicate save và trạng thái đã lưu trong browser.
 
 ## Bằng Chứng
 
-Chưa có. Thêm lệnh, báo cáo, ảnh chụp màn hình hoặc liên kết sau khi xác thực.
+- QA retest 2026-06-08: `npm run typecheck`, `npm run lint`, `npm run build` pass toàn workspace.
+- `npm --workspace @english-flow/shared run typecheck`
+- `npm --workspace @english-flow/api run typecheck`
+- `npm --workspace @english-flow/web run typecheck`
+- `npm --workspace @english-flow/api run build`
+- `npm --workspace @english-flow/web run build`
+- `curl -s -i http://localhost:3001/api/user-vocabularies` trả `401 Missing bearer token`, xác nhận endpoint mới được đăng ký và yêu cầu auth.
+- `curl -s -i http://localhost:3000/vocabulary` trả `307 /login?next=%2Fdashboard` khi không có session, xác nhận web dev server phản hồi và route vẫn được bảo vệ.
+- Chưa chạy live smoke/E2E authenticated cho duplicate save.

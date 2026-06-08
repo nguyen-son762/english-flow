@@ -19,9 +19,9 @@ function redirectToLogin(request: NextRequest) {
   return NextResponse.redirect(url);
 }
 
-function getAppMetadata(claims: { app_metadata?: unknown }) {
-  return typeof claims.app_metadata === "object" && claims.app_metadata !== null
-    ? (claims.app_metadata as { role?: unknown; status?: unknown })
+function getAppMetadata(user: { app_metadata?: unknown }) {
+  return typeof user.app_metadata === "object" && user.app_metadata !== null
+    ? (user.app_metadata as { role?: unknown; status?: unknown })
     : {};
 }
 
@@ -50,14 +50,16 @@ export async function proxy(request: NextRequest) {
   });
 
   const pathname = request.nextUrl.pathname;
-  const { data, error } = await supabase.auth.getClaims();
-  const userId = data?.claims.sub;
+  const {
+    data: { user },
+    error
+  } = await supabase.auth.getUser();
 
-  if (error || !userId) {
+  if (error || !user) {
     return isProtected(pathname) ? redirectToLogin(request) : response;
   }
 
-  const appMetadata = getAppMetadata(data.claims);
+  const appMetadata = getAppMetadata(user);
   const role = appMetadata.role === "admin" ? "admin" : "learner";
   const status = appMetadata.status === "locked" ? "locked" : "active";
 

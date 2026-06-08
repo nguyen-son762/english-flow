@@ -2,7 +2,7 @@
 
 ## Status
 
-planned
+implemented
 
 ## Lane
 
@@ -14,7 +14,23 @@ Wave 2
 
 ## Hành Vi Hiện Tại
 
-Chưa triển khai. Spec hiện chỉ tồn tại trong `english_learning_app_SPEC.md` và các tài liệu product/story đã suy ra.
+Đã triển khai slice đầu cho API NestJS và màn admin:
+
+- API public đọc topic active qua `GET /api/topics`.
+- API admin quản lý topic qua `GET/POST/PATCH/DELETE /api/admin/topics`.
+- `DELETE` là soft hide bằng `is_active=false`, không xóa cứng.
+- Web admin có màn `/admin/topics` để tạo, sửa và ẩn topic bằng shadcn form composition.
+
+Story đã có smoke E2E với admin tạm trên Supabase:
+
+- Tạo user tạm qua Supabase Auth signup.
+- Gán `app_metadata.role=admin` và `status=active` trong `auth.users`.
+- Đăng nhập qua UI `/login`.
+- Tạo topic qua `/admin/topics`.
+- Sửa description và sort order qua UI.
+- Ẩn topic qua UI.
+- Xác nhận `/api/topics` không trả topic đã ẩn.
+- Cleanup user/topic tạm sau smoke.
 
 ## Hành Vi Mục Tiêu
 

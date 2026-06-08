@@ -2,7 +2,7 @@
 
 ## Status
 
-planned
+in_progress
 
 ## Lane
 
@@ -40,8 +40,18 @@ Learner chỉ xem notebook của chính mình với filter và search.
 
 ## Ghi Chú Triển Khai
 
-Story này là high-risk. Trước khi triển khai, đọc đủ bốn file chi tiết trong cùng thư mục và cập nhật proof status bằng `scripts/bin/harness-cli story update` sau khi có bằng chứng.
+- Backend thêm `GET /api/notebook` và `GET /api/notebook/:id`.
+- Query luôn scope theo Supabase Auth user id và `deleted_at IS NULL`.
+- Hỗ trợ filter theo `type`, `sourceType`, `sourceId`, `tag`, `createdFrom`, `createdTo` và search `q` trên `content`, `meaning`, `note`.
+- Story vẫn `in_progress` cho đến khi smoke authenticated chứng minh user chỉ xem được dữ liệu của chính mình.
 
 ## Bằng Chứng
 
-Chưa có. Thêm lệnh, báo cáo, ảnh chụp màn hình hoặc liên kết sau khi xác thực.
+- Frontend worker: route `/notebook` đã dựng UI list/search/filter/table/empty/error/loading theo contract dự kiến `GET /api/notebook`.
+- Frontend worker: wrapper không fake dữ liệu; khi API thiếu hoặc không chạy, page hiển thị blocker thay vì empty giả.
+- Frontend worker validation: `npm --workspace @english-flow/web run typecheck` và `npm --workspace @english-flow/web run build` đang bị chặn bởi `packages/shared/src/index.ts` export thiếu `./types/dashboard` và `./types/progress` ngoài phạm vi frontend worker.
+- Blocker còn lại: cần backend `GET /api/notebook` và smoke authenticated để chứng minh user scoping.
+- `npm --workspace @english-flow/shared run typecheck` pass.
+- `npm --workspace @english-flow/api run typecheck` pass ở thời điểm trước khi module `apps/api/src/modules/readings/**` ngoài phạm vi xuất hiện trong worktree.
+- `npm --workspace @english-flow/api run build` pass ở thời điểm trước khi module `apps/api/src/modules/readings/**` ngoài phạm vi xuất hiện trong worktree.
+- Smoke unauthenticated/authenticated đang pending vì API dev/start hiện bị chặn bởi lỗi compile từ `apps/api/src/modules/readings/readings.service.ts`.

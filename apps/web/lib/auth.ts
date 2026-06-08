@@ -9,7 +9,9 @@ export type AuthContext = {
   user: User;
 };
 
-export function safeNextPath(value: FormDataEntryValue | string | null | undefined) {
+export function safeNextPath(
+  value: FormDataEntryValue | string | null | undefined,
+) {
   const next = typeof value === "string" ? value : "";
 
   if (!next.startsWith("/") || next.startsWith("//")) {
@@ -19,7 +21,10 @@ export function safeNextPath(value: FormDataEntryValue | string | null | undefin
   return next;
 }
 
-export function redirectWithParams(path: string, params: Record<string, string>): never {
+export function redirectWithParams(
+  path: string,
+  params: Record<string, string>,
+): never {
   const searchParams = new URLSearchParams(params);
   redirect(`${path}?${searchParams.toString()}`);
 }
@@ -30,16 +35,21 @@ export function profileFromUser(user: User): UserProfile {
   const role: UserRole = appRole === "admin" ? "admin" : "learner";
   const status: UserStatus = appStatus === "locked" ? "locked" : "active";
   const email = user.email ?? "";
-  const name = typeof user.user_metadata?.name === "string" ? user.user_metadata.name : email;
-  const avatarUrl = typeof user.user_metadata?.avatar_url === "string" ? user.user_metadata.avatar_url : null;
-
+  const name =
+    typeof user.user_metadata?.name === "string"
+      ? user.user_metadata.name
+      : email;
+  const avatarUrl =
+    typeof user.user_metadata?.avatar_url === "string"
+      ? user.user_metadata.avatar_url
+      : null;
   return {
     avatarUrl,
     id: user.id,
     email,
     name,
     role,
-    status
+    status,
   };
 }
 
@@ -58,9 +68,8 @@ export async function getCurrentUserContext(): Promise<AuthContext | null> {
 
   const {
     data: { user },
-    error
+    error,
   } = await supabase.auth.getUser();
-
   if (error || !user) {
     return null;
   }

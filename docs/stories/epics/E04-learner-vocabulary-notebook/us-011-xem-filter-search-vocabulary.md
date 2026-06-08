@@ -2,7 +2,7 @@
 
 ## Status
 
-planned
+implemented
 
 ## Lane
 
@@ -55,4 +55,12 @@ Learner xem danh sách từ theo topic hoặc toàn bộ, có phân trang, filte
 
 ## Bằng Chứng
 
-Chưa có. Thêm lệnh, báo cáo, ảnh chụp màn hình, hoặc liên kết sau khi xác thực.
+- API/web typecheck pass:
+  - `npm --workspace @english-flow/api run typecheck`
+  - `npm --workspace @english-flow/web run typecheck`
+- API/web build pass:
+  - `npm --workspace @english-flow/api run build`
+  - `npm --workspace @english-flow/web run build`
+- API smoke pass: temp topic có 2 vocabulary active và 1 inactive; `GET /api/vocabularies?topicId=...` trả đúng 2 active và không trả inactive.
+- Browser smoke pass: temp learner đăng nhập vào `/vocabulary/[slug]`; page hiển thị vocabulary active, không hiển thị inactive, search theo word pass, filter difficulty pass, filter part of speech pass.
+- Ghi chú phạm vi: saved/status cá nhân đang hiển thị mặc định `Chưa lưu` và `Chưa học`; hành vi ghi dữ liệu thật sẽ được nối ở `US-013` và `US-014`.
